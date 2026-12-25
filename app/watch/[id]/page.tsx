@@ -1,7 +1,8 @@
-"use client";
-
+'use client';
 import Videoplayer from "@/components/videoplayer";
+import Videoinfo from "@/components/videoinfo";
 import { useParams } from "next/navigation";
+import { Suspense } from "react";
 import React, { useMemo } from "react";
 
 const index = () => {
@@ -17,7 +18,7 @@ const index = () => {
       filepath: "/videos/nature-doc.mp4",
       filesize: "500MB",
       videochanel: "Nature Channel",
-      Like: 1250,
+      Like: 1150,
       Dislike: 50,
       views: 45000,
       uploader: "nature_lover",
@@ -53,7 +54,11 @@ const index = () => {
       <div className="w-7xl mx-auto p-4">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-4">
-            <Videoplayer video={video} />
+            <Suspense fallback={<div>Loading...</div>}>
+              <Videoplayer video={video} />
+              <Videoinfo video={video}/>
+
+            </Suspense>
           </div>
         </div>
       </div>

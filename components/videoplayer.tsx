@@ -12,7 +12,7 @@ interface VideoPlayerProps {
 
 export default function VideoPlayer({ video }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-   const videos = "/videos/vdo.mp4";
+  const videos = "/videos/vdo.mp4";
 
   return (
     <div className="aspect-video bg-black rounded-lg overflow-hidden">
@@ -22,13 +22,9 @@ export default function VideoPlayer({ video }: VideoPlayerProps) {
         controls
         poster={`/placeholder.svg?height=480&width=854`}
       >
-        <source
-          src={videos}
-          type="video/mp4"
-        />
+        <source src={videos} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
     </div>
   );
 }
-

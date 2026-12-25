@@ -2,10 +2,18 @@
 import { formatDistanceToNow } from "date-fns";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import Link from "next/link";
+import { useState, useEffect } from 'react'
 
 
 const Videocard = ({ video }: any) => {
   const videos = "/videos/vdo.mp4";
+  const [timeago,setTimeago]=useState('')
+ 
+  useEffect(()=>{
+    if (video.createdAt) {
+      setTimeago(formatDistanceToNow(new Date(video.createdAt)) + ' ago')
+    }
+  }, [video.createdAt])
 
   return (
     <Link href={`/watch/${video?._id}`} className="group">
@@ -32,7 +40,7 @@ const Videocard = ({ video }: any) => {
             <p className="text-sm text-gray-600 mt-1">{video.videochannel}</p>
             <p className="text-sm text-gray-600">
               {(video.views ?? 0).toLocaleString()} views{" "}
-              {formatDistanceToNow(new Date(video.createdAt))} ago
+              {timeago} ago
             </p>
           </div>
         </div>
