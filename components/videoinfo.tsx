@@ -8,6 +8,7 @@ import {
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import { Button } from "./ui/button";
 import { useEffect, useState } from "react";
+import { formatDistanceToNow } from "date-fns/formatDistanceToNow";
 
 const videoinfo = ({ video }: any) => {
   const user = {
@@ -139,14 +140,16 @@ const videoinfo = ({ video }: any) => {
           </Button>
         </div>
       </div>
-      <div className="flex gap-4 text-sm font-medium mb-2">
-          <span>{video.views.toLocaleString()} views</span>
-          
-        </div>
+
       <div
-        className={`bg-gray-200  rounded-md tracking-wide p-2 text-sm mb-0 ${showfulldiscription ? "" : "line-clamp-3"}`}
+        className={`bg-gray-200  rounded-md tracking-wide p-2 text-sm mb-0 ${showfulldiscription ? "" : "line-clamp-1"}`}
       >
-        <p className="">
+        <div className="flex gap-4 text-sm font-bold tracking-wide mb-2">
+          <span>{video.views.toLocaleString()} views</span>
+          <span>{formatDistanceToNow(new Date(video.createdAt))} ago</span>
+        </div>
+
+        <p className="leading-relaxed text-sm capitalize p-1">
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut culpa
           porro maiores fuga dolorem dolorum a rerum facere officiis cumque
           ullam, natus repudiandae voluptatibus blanditiis iusto at autem

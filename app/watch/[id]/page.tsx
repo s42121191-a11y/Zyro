@@ -4,6 +4,8 @@ import Videoinfo from "@/components/videoinfo";
 import { useParams } from "next/navigation";
 import { Suspense } from "react";
 import React, { useMemo } from "react";
+import Comments from "@/components/comments";
+import RelatedVideos from "@/components/relatedvideos";
 
 const index = () => {
   const params = useParams();
@@ -53,12 +55,15 @@ const index = () => {
     <div className="min-h-screen bg-white">
       <div className="w-7xl mx-auto p-4">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-4">
+          <div className="flex flex-col w-3xl gap-4 overflow-clip">
             <Suspense fallback={<div>Loading...</div>}>
               <Videoplayer video={video} />
               <Videoinfo video={video}/>
-
+               <Comments videoId={id}/>
             </Suspense>
+          </div>
+          <div className="space-y-4">
+            <RelatedVideos videos={relatedVideos}/>
           </div>
         </div>
       </div>
